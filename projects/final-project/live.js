@@ -1,0 +1,1 @@
+(() => {const link=document.getElementById('live'); const status=document.getElementById('status'); try {const u=new URL(window.FINAL_PROJECT_URL); if(u.protocol!== 'https:') return; link.href=u.href; link.hidden=false; status.textContent='Open the live Flask application to register or sign in.';} catch { /* Deployment pending. */ }})();

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Project{% endblock %}
+
+{% block content %}
+<div class="mboarder">
+    <h1>Add New Project</h1>
+
+    <form action="{{ url_for('add_project') }}" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="form-group">
+            <label for="title">Project Title</label>
+            <div class="input_box">
+            <input type="text" id="title" name="title" class="form-control" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="description">Project Description</label>
+            <div class="input_box">
+            <textarea id="description" name="description" class="form-control" required></textarea>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="image">Upload Image</label>
+            <div class="input_box">
+            <input type="file" id="image" name="image" class="form-control">
+            </div>
+        </div>
+        <button type="submit" class="btn">Add Project</button>
+    </form>
+</div>
+{% endblock %}
+
+<style>
+    .alert-container {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .alert-info {
+        background-color: #d9edf7;
+        color: #31708f;
+        border: 1px solid #bce8f1;
+    }
+
+    .alert-danger {
+        background-color: #f2dede;
+        color: #a94442;
+        border: 1px solid #ebccd1;
+    }
+</style>

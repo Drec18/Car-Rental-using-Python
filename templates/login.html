@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<div class="mboarder">
+    <h1>Login</h1>
+    
+    <!-- Flash message handling -->
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="alert alert-danger">
+                <ul>
+                    {% for message in messages %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+<input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="input_box">
+            <input type="text" id="username" name="username" placeholder="Username" required>
+        </div>
+        <div class="input_box">
+            <input type="password" id="password" name="password" placeholder="Password" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+    </form>
+
+    <p class="output">Don't have an account? <a href="{{ url_for('register') }}" style="color: #fff;">Register here</a>.</p>
+</div>
+{% endblock %}
+
+<style>
+    .alert-container {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .alert-info {
+        background-color: #d9edf7;
+        color: #31708f;
+        border: 1px solid #bce8f1;
+    }
+
+    .alert-danger {
+        background-color: #f2dede;
+        color: #a94442;
+        border: 1px solid #ebccd1;
+    }
+</style>

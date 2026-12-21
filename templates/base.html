@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal Website">
+    <title>{% block title %}My Website{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        {% if 'user_id' in session %}
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('portfolio') }}">Portfolio</a></li>
+                <li><a href="{{ url_for('contact') }}">Contact</a></li>
+                <li><form method="POST" action="{{ url_for('logout') }}" style="display:inline"><input type="hidden" name="_csrf" value="{{ csrf_token }}"><button type="submit" style="background:none;border:0;color:inherit;cursor:pointer;font:inherit">Logout ({{ session['username'] }})</button></form></li>
+            </ul>
+        </nav>
+        {% endif %}
+    </header>
+
+    <main>
+{% for message in get_flashed_messages() %}<p role="status">{{ message }}</p>{% endfor %}
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; {{ current_year }} My Website. All rights reserved.</p>
+    </footer>
+</body>
+</html>

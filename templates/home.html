@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Welcome to My Website!</h1>
+
+    {% if 'user_id' in session %}
+        <p>Welcome, {{ session['username'] }}! This is the homepage where I share my journey, skills, and projects.</p>
+        <p>Feel free to explore the site using the navigation above.</p>
+    {% else %}
+        <p>You must <a href="{{ url_for('login') }}">log in</a> to see more content and access other sections of the website.</p>
+    {% endif %}
+</div>
+
+{% with messages = get_flashed_messages() %}
+    {% if messages %}
+        <div class="alert-container">
+            <ul>
+                {% for message in messages %}
+                    <li class="alert alert-info">{{ message }}</li> <!-- Added Bootstrap alert class for styling -->
+                {% endfor %}
+            </ul>
+        </div>
+    {% endif %}
+{% endwith %}
+
+{% endblock %}
+<style>
+    .alert-container {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .alert-info {
+        background-color: #d9edf7;
+        color: #31708f;
+        border: 1px solid #bce8f1;
+    }
+
+    .alert-danger {
+        background-color: #f2dede;
+        color: #a94442;
+        border: 1px solid #ebccd1;
+    }
+</style>

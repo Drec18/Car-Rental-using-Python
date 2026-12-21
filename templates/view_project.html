@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}View Project{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ project.title }}</h1>
+
+    <p><strong>Description:</strong> {{ project.description }}</p>
+    
+    {% if project.image_url %}
+        <div>
+            <img src="{{ url_for('project_image', project_id=project.id) }}" alt="{{ project.title }}" class="project-image">
+        </div>
+    {% endif %}
+
+    <a href="{{ url_for('portfolio') }}">Back to Portfolio</a>
+</div>
+{% endblock %}

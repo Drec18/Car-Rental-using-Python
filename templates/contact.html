@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Contact{% endblock %}
+
+{% block content %}
+<div class="mboarder">
+<h1>Contact Me</h1>
+<form method="POST">
+<input type="hidden" name="_csrf" value="{{ csrf_token }}">
+    <label>Name:</label>
+    <div class="input_box">
+    <input type="text" name="name" required>
+    </div>
+    <label>Email:</label>
+    <div class="input_box">
+    <input type="email" name="email" required>
+    </div>
+    <label>Message:</label>
+    <div class="input_box">
+    <textarea name="message" required></textarea>
+    </div>
+    <button type="submit" class="btn">Send</button>
+</form>
+</div>
+{% endblock %}
+
+<style>
+    .alert-container {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .alert-info {
+        background-color: #d9edf7;
+        color: #31708f;
+        border: 1px solid #bce8f1;
+    }
+
+    .alert-danger {
+        background-color: #f2dede;
+        color: #a94442;
+        border: 1px solid #ebccd1;
+    }
+</style>

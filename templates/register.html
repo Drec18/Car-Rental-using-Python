@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="mboarder">
+    <h1>Register</h1>
+    {% if error %}
+        <div class="error-message" style="color: red; font-weight: bold;">
+            {{ error }}
+        </div>
+    {% endif %}
+    <form id="registerForm" method="POST" onsubmit="return validateForm()">
+<input type="hidden" name="_csrf" value="{{ csrf_token }}">
+        <div class="input_box">
+            <input type="text" id="username" name="username" placeholder="Username" required>
+        </div>
+        <div class="input_box">
+            <input type="email" id="email" name="email" placeholder="Email" required>
+        </div>
+        <div class="input_box">
+            <input type="password" id="password" name="password" placeholder="Password" required>
+            <small>Password must be at least 8 characters long, contain one uppercase letter, one lowercase letter, and one number.</small>
+        </div>
+        <div>
+            <button class="btn" type="submit">Register</button>
+        </div>
+    </form>
+    <p>Already have an account? <a href="{{ url_for('login') }}">Login here</a>.</p>
+</div>
+
+<script>
+    // Password Strength Validation
+    function passwordStrength(password) {
+        const regex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+        return regex.test(password);  // Password should have at least 8 characters, one upper case, one lowercase, and one digit.
+    }
+
+    // Form validation function
+    function validateForm() {
+        const username = document.getElementById('username').value;
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+
+        // Validate Username (No whitespaces, at least 8 characters)
+        if (username.length < 8 || /\s/.test(username)) {
+            alert('Username must be at least 8 characters long and cannot contain whitespaces.');
+            return false;
+        }
+
+        // Validate Email Format (Simple check)
+        const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        if (!emailPattern.test(email)) {
+            alert('Please enter a valid email address.');
+            return false;
+        }
+
+        // Validate Password Strength
+        if (!passwordStrength(password)) {
+            alert('Password must be at least 8 characters long and contain at least one lowercase letter, one uppercase letter, and one number.');
+            return false;
+        }
+
+        // If all validations pass
+        return true;
+    }
+</script>
+{% endblock %}
+
+<style>
+    .alert-container {
+        margin-top: 20px;
+        padding: 10px;
+        border-radius: 5px;
+    }
+
+    .alert-info {
+        background-color: #d9edf7;
+        color: #31708f;
+        border: 1px solid #bce8f1;
+    }
+
+    .alert-danger {
+        background-color: #f2dede;
+        color: #a94442;
+        border: 1px solid #ebccd1;
+    }
+</style>
